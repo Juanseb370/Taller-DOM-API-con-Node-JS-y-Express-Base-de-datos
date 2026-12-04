@@ -123,6 +123,26 @@ Las operaciones exitosas responden con `200`, `201` o `204`; los datos inválido
 con `400`; y los recursos que no existen con `404`. Los ejemplos de solicitudes,
 incluidos casos de error, están en [api.http](api.http).
 
+### Códigos de respuesta
+
+| Código | Significado en esta API |
+| --- | --- |
+| `200 OK` | Consulta o actualización completada |
+| `201 Created` | Recurso creado; el cuerpo contiene el nuevo registro |
+| `204 No Content` | Recurso eliminado correctamente; la respuesta no tiene cuerpo |
+| `400 Bad Request` | Faltan datos obligatorios o algún valor no pasa la validación |
+| `404 Not Found` | No existe el recurso solicitado o la ruta no está definida |
+| `500 Internal Server Error` | Ocurrió un fallo inesperado en el servidor |
+
+Los errores se devuelven como JSON con la propiedad `error`. Por ejemplo, al
+crear una tarea sin título:
+
+```json
+{
+  "error": "El título es obligatorio y debe ser texto"
+}
+```
+
 ## Organización
 
 ```text
