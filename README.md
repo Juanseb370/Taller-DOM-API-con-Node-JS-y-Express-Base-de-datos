@@ -196,6 +196,18 @@ Cliente HTTP → ruta → controlador → modelo → SQLite
 Así, las consultas y la persistencia quedan fuera de los controladores, y las
 validaciones HTTP no se mezclan con el SQL.
 
+## Persistencia con SQLite
+
+El esquema de las tablas está en [`src/db/schema.sql`](src/db/schema.sql) y la
+conexión crea la base local `data/app.db` al iniciar la API. Las tablas se crean
+si aún no existen y se insertan datos de ejemplo solo en la primera creación.
+El archivo de base de datos está excluido de Git; cada persona conserva sus
+propios datos locales.
+
+Las tareas guardan `completada` como `0` o `1` en SQLite, y el modelo lo
+convierte a `false` o `true` en las respuestas JSON. Las consultas que reciben
+valores de la API usan parámetros `?` en vez de concatenar texto SQL.
+
 ## Aprendizajes
 
 - Practiqué cómo los métodos HTTP (`GET`, `POST`, `PUT`, `DELETE`) representan
