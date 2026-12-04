@@ -2,10 +2,10 @@
   "name": "mi-servidor",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "src/server.js",
   "scripts": {
     "test": "node --test --test-concurrency=1 \"tests/*.test.js\"",
-    "start": "node src/index.js",
+    "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "sql": "node --no-warnings scripts/sql-playground.js"
   },

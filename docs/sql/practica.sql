@@ -1,76 +1,71 @@
 -- =====================================================================
--- Práctica de SQL: onboarding de bases de datos (Fundamentos Web 611)
--- Ejecuta este archivo con:   npm run sql
--- Guía: docs/GUIA_BASE_DE_DATOS.md (Parte A)
--- Regla del playground: termina cada sentencia con ; al final de la línea.
+-- Onboarding SQL: tareas y contactos
+-- Ejecutar con: npm run sql
+-- Cada sentencia termina con ; al final de la línea.
 -- =====================================================================
 
-
--- ---------------------------------------------------------------------
--- PARTE 1 · TAREAS (ejemplo resuelto: léelo, ejecútalo y modifícalo)
--- ---------------------------------------------------------------------
-
--- 1. Crear la tabla
+-- PARTE 1 · TAREAS
 CREATE TABLE tareas (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
   titulo     TEXT    NOT NULL,
   completada INTEGER NOT NULL DEFAULT 0
 );
 
--- 2. Insertar filas (no enviamos el id: lo genera la base de datos)
 INSERT INTO tareas (titulo) VALUES ('Aprender Express');
 INSERT INTO tareas (titulo) VALUES ('Crear una API REST');
 INSERT INTO tareas (titulo, completada) VALUES ('Probar la API', 1);
-
--- 3. Leer todas las filas
 SELECT * FROM tareas;
-
--- 4. Leer con filtro: solo las pendientes
 SELECT id, titulo FROM tareas WHERE completada = 0;
-
--- 5. Actualizar UNA fila (¡siempre con WHERE!)
 UPDATE tareas SET completada = 1 WHERE id = 1;
-
--- 6. Eliminar UNA fila (¡siempre con WHERE!)
 DELETE FROM tareas WHERE id = 2;
-
--- 7. Ver cómo quedó
 SELECT * FROM tareas;
 
--- 8. Esta falla a propósito: titulo es NOT NULL. Lee el mensaje de error.
+-- Error intencional: titulo no admite NULL.
 INSERT INTO tareas (completada) VALUES (0);
 
+-- PARTE 2 · CONTACTOS
+-- 1. id autoincremental; nombre y telefono obligatorios.
+CREATE TABLE contactos (
+  id       INTEGER PRIMARY KEY AUTOINCREMENT,
+  nombre   TEXT    NOT NULL,
+  apellido TEXT,
+  telefono TEXT    NOT NULL,
+  email    TEXT,
+  ciudad   TEXT
+);
 
--- ---------------------------------------------------------------------
--- PARTE 2 · CONTACTOS (te toca a ti: escribe el SQL debajo de cada TODO)
--- ---------------------------------------------------------------------
+-- 2. Cinco contactos inventados; tres son de Cali.
+INSERT INTO contactos (nombre, apellido, telefono, email, ciudad)
+VALUES ('Valentina', 'López', '3001112233', 'valentina@correo.com', 'Cali');
+INSERT INTO contactos (nombre, apellido, telefono, email, ciudad)
+VALUES ('Mateo', 'García', '3102223344', 'mateo@correo.com', 'Palmira');
+INSERT INTO contactos (nombre, apellido, telefono, email, ciudad)
+VALUES ('Camila', 'Pérez', '3153334455', 'camila@correo.com', 'Cali');
+INSERT INTO contactos (nombre, apellido, telefono, email, ciudad)
+VALUES ('Andrés', 'Ruiz', '3204445566', 'andres@correo.com', 'Jamundí');
+INSERT INTO contactos (nombre, apellido, telefono, email, ciudad)
+VALUES ('Sofía', 'Torres', '3015556677', NULL, 'Cali');
 
--- TODO 1. Crea la tabla contactos con las columnas:
---         id (clave primaria autoincremental), nombre (obligatorio),
---         apellido, telefono (obligatorio), email, ciudad.
+-- 3. Listar todos los contactos.
+SELECT * FROM contactos;
 
+-- 4. Nombre y teléfono de los contactos de Cali.
+SELECT nombre, telefono FROM contactos WHERE ciudad = 'Cali';
 
--- TODO 2. Inserta 5 contactos inventados, al menos 2 de la ciudad 'Cali'.
+-- 5. Ordenar por apellido.
+SELECT * FROM contactos ORDER BY apellido;
 
+-- 6. Cambiar el teléfono del contacto con id 3.
+UPDATE contactos SET telefono = '3009998877' WHERE id = 3;
 
--- TODO 3. Lista todos los contactos.
+-- 7. Eliminar el contacto con id 5.
+DELETE FROM contactos WHERE id = 5;
 
+-- 8. Contar los contactos restantes (deben quedar 4).
+SELECT COUNT(*) AS total FROM contactos;
 
--- TODO 4. Lista solo nombre y telefono de los contactos de 'Cali'.
-
-
--- TODO 5. Lista todos los contactos ordenados por apellido (ORDER BY).
-
-
--- TODO 6. Cambia el teléfono del contacto con id 3.
-
-
--- TODO 7. Elimina el contacto con id 5.
-
-
--- TODO 8. Cuenta cuántos contactos quedan (pista: SELECT COUNT(*) ...).
-
-
--- TODO 9. Intenta insertar un contacto SIN telefono. ¿Qué error sale y por qué?
---         Escribe la explicación como comentario debajo de tu INSERT.
-
+-- 9. Error intencional para comprobar la restricción NOT NULL de telefono.
+INSERT INTO contactos (nombre, apellido, email, ciudad)
+VALUES ('Contacto sin teléfono', 'Prueba', 'sin-telefono@correo.com', 'Cali');
+-- Error esperado: NOT NULL constraint failed: contactos.telefono.
+-- La columna telefono se definió NOT NULL, por eso SQLite rechaza el INSERT.

@@ -1,0 +1,143 @@
+@baseUrl = http://localhost:3000
+
+### Estado inicial y listado de tareas
+GET {{baseUrl}}/tareas
+
+### Consultar tarea existente (con la base inicial)
+GET {{baseUrl}}/tareas/1
+
+### Tarea inexistente → 404
+GET {{baseUrl}}/tareas/999999
+
+### Crear tarea → 201
+POST {{baseUrl}}/tareas
+Content-Type: application/json
+
+{
+  "titulo": "Estudiar Express"
+}
+
+### Crear tarea sin título → 400
+POST {{baseUrl}}/tareas
+Content-Type: application/json
+
+{}
+
+### Crear tarea con título de tipo incorrecto → 400
+POST {{baseUrl}}/tareas
+Content-Type: application/json
+
+{
+  "titulo": 123
+}
+
+### Actualizar tarea existente → 200 (false también se acepta)
+PUT {{baseUrl}}/tareas/1
+Content-Type: application/json
+
+{
+  "completada": false
+}
+
+### Actualización inválida → 400
+PUT {{baseUrl}}/tareas/1
+Content-Type: application/json
+
+{
+  "completada": "sí"
+}
+
+### Actualizar tarea inexistente → 404
+PUT {{baseUrl}}/tareas/999999
+Content-Type: application/json
+
+{
+  "titulo": "No existe"
+}
+
+### Eliminar tarea existente → 204 (ejecutar una sola vez)
+DELETE {{baseUrl}}/tareas/1
+
+### Eliminar tarea inexistente → 404
+DELETE {{baseUrl}}/tareas/999999
+
+### Listar contactos
+GET {{baseUrl}}/contactos
+
+### Consultar contacto existente (con la base inicial)
+GET {{baseUrl}}/contactos/1
+
+### Contacto inexistente → 404
+GET {{baseUrl}}/contactos/999999
+
+### Crear contacto → 201
+POST {{baseUrl}}/contactos
+Content-Type: application/json
+
+{
+  "nombre": "Elena",
+  "apellido": "Mora",
+  "telefono": "3001234567",
+  "email": "elena@correo.com",
+  "ciudad": "Cali"
+}
+
+### Crear contacto sin nombre → 400
+POST {{baseUrl}}/contactos
+Content-Type: application/json
+
+{
+  "telefono": "3001234567"
+}
+
+### Crear contacto con teléfono inválido → 400
+POST {{baseUrl}}/contactos
+Content-Type: application/json
+
+{
+  "nombre": "Elena",
+  "telefono": "123"
+}
+
+### Crear contacto con email inválido → 400
+POST {{baseUrl}}/contactos
+Content-Type: application/json
+
+{
+  "nombre": "Elena",
+  "telefono": "3001234567",
+  "email": "correo-invalido"
+}
+
+### Actualizar contacto existente → 200
+PUT {{baseUrl}}/contactos/1
+Content-Type: application/json
+
+{
+  "ciudad": "Palmira"
+}
+
+### Actualizar contacto con teléfono inválido → 400
+PUT {{baseUrl}}/contactos/1
+Content-Type: application/json
+
+{
+  "telefono": "12"
+}
+
+### Actualizar contacto inexistente → 404
+PUT {{baseUrl}}/contactos/999999
+Content-Type: application/json
+
+{
+  "ciudad": "Cali"
+}
+
+### Eliminar contacto existente → 204 (ejecutar una sola vez)
+DELETE {{baseUrl}}/contactos/1
+
+### Eliminar contacto inexistente → 404
+DELETE {{baseUrl}}/contactos/999999
+
+### Ruta inexistente → 404 en JSON
+GET {{baseUrl}}/ruta-inexistente
