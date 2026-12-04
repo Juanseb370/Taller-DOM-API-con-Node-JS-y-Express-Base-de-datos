@@ -208,6 +208,20 @@ Las tareas guardan `completada` como `0` o `1` en SQLite, y el modelo lo
 convierte a `false` o `true` en las respuestas JSON. Las consultas que reciben
 valores de la API usan parámetros `?` en vez de concatenar texto SQL.
 
+## Onboarding de bases de datos
+
+- [`docs/sql/practica.sql`](docs/sql/practica.sql) practica la creación de tablas,
+  inserción, consulta, filtros, ordenamiento, actualización y eliminación de
+  registros para tareas y contactos.
+- [`docs/modelo-datos.md`](docs/modelo-datos.md) describe las columnas, tipos y
+  restricciones de ambas tablas.
+- [`docs/respuestas.md`](docs/respuestas.md) reúne las respuestas a las
+  preguntas conceptuales de la práctica.
+
+Ejecuta `npm run sql` para recorrer la práctica. Los dos errores de inserción
+son intencionales: muestran que SQLite rechaza filas sin `titulo` o `telefono`
+cuando esas columnas están declaradas `NOT NULL`.
+
 ## Aprendizajes
 
 - Practiqué cómo los métodos HTTP (`GET`, `POST`, `PUT`, `DELETE`) representan
