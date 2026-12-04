@@ -224,18 +224,22 @@ cuando esas columnas están declaradas `NOT NULL`.
 
 ## Aprendizajes
 
-- Practiqué cómo los métodos HTTP (`GET`, `POST`, `PUT`, `DELETE`) representan
-  operaciones CRUD y cómo responder con códigos de estado apropiados.
-- Aprendí a separar responsabilidades entre rutas, controladores y modelos para
-  poder cambiar el almacenamiento sin reescribir los endpoints.
-- Reforcé validación de entrada, consultas SQL parametrizadas y el mapeo entre
-  booleanos de JavaScript y valores `0`/`1` en SQLite.
-- Una dificultad fue conservar valores booleanos falsos (`false`) al actualizar;
-  la resolví distinguiendo campos ausentes de valores presentes en lugar de
-  depender de una condición de veracidad.
+- Aprendí a relacionar las operaciones CRUD con los métodos HTTP y a responder
+  con códigos de estado que describen el resultado de cada petición.
+- Entendí cómo separar rutas, controladores y modelos para que las validaciones
+  y respuestas HTTP no dependan del mecanismo de almacenamiento.
+- Practiqué validación de datos, SQL parametrizado y la conversión de
+  `completada` entre booleanos de JavaScript y valores `0`/`1` de SQLite.
 
-**Personaliza esta sección antes de entregar** para describir con tus palabras
-qué aprendiste y cuál fue tu dificultad real al completar el taller.
+### Dificultad y solución
+
+Una dificultad fue aceptar `false` al actualizar el estado de una tarea, sin
+confundirlo con un campo que no se envió. El modelo comprueba si el valor es
+`undefined` para conservar el dato anterior; así, `false` sigue siendo un valor
+válido. La prueba `PUT /tareas/:id` del archivo `api.http` permite verificarlo.
+
+**Antes de entregar, ajusta estos aprendizajes y la dificultad para que
+describan tu experiencia real y puedas explicarlos en clase.**
 
 ## Uso de IA
 
