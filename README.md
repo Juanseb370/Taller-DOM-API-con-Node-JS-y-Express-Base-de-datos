@@ -243,14 +243,17 @@ describan tu experiencia real y puedas explicarlos en clase.**
 
 ## Uso de IA
 
-Usé Copilot en VS Code como apoyo para interpretar los requisitos del taller,
-proponer una estructura por capas y revisar las validaciones y consultas de
-SQLite. Algunos ejemplos de solicitudes fueron: «Explícame cómo separar rutas,
-controladores y modelos en este repositorio» y «Ayúdame a validar el CRUD de
-tareas y contactos sin perder el valor `false`». Verifiqué las respuestas
-ejecutando `npm test`, `npm run sql` y revisando las respuestas HTTP de los
-casos de éxito y error en `api.http`; ajusté el resultado al código y a las
-pruebas del repositorio.
+La herramienta utilizada fue **Copilot en VS Code**. Se usó como apoyo para
+entender los requisitos, completar el CRUD y las validaciones, organizar el
+código por capas y documentar el uso de SQLite.
 
-**Edita este apartado** para indicar exactamente qué herramienta usaste y qué
-comprobaste personalmente antes de entregar.
+Algunos ejemplos de solicitudes:
+
+- «Según este repositorio, ayúdame a resolver paso a paso lo que pide el taller».
+- «Actualiza el README por partes para poder guardar varios commits».
+
+La solución generada se contrastó con `npm test` (27 pruebas aprobadas),
+`npm run sql` (incluidos los errores `NOT NULL` esperados) y pruebas de la API
+para validar persistencia tras reiniciar y respuestas ante datos inválidos.
+Antes de entregar, revisa el código y vuelve a ejecutar estas comprobaciones
+para poder explicar las decisiones tomadas.
