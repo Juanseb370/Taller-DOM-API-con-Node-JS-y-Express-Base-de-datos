@@ -98,6 +98,27 @@ Los campos omitidos conservan su valor actual. Si el título está vacío o
 dígitos; el email es opcional, pero debe contener `@` si se envía. `apellido` y
 `ciudad` son opcionales. El servidor asigna el id.
 
+Ejemplo para crear un contacto:
+
+```http
+POST /contactos
+Content-Type: application/json
+
+{
+  "nombre": "Elena",
+  "apellido": "Mora",
+  "telefono": "3001234567",
+  "email": "elena@correo.com",
+  "ciudad": "Cali"
+}
+```
+
+La respuesta `201 Created` devuelve el contacto guardado, incluido el id
+generado. En una actualización con `PUT /contactos/:id` se pueden enviar solo
+los campos que se desean cambiar; los demás se conservan. Si falta `nombre` o
+`telefono` al crear, o alguno de los valores enviados no es válido, la API
+responde `400`. Un id inexistente devuelve `404`.
+
 Las operaciones exitosas responden con `200`, `201` o `204`; los datos inválidos
 con `400`; y los recursos que no existen con `404`. Los ejemplos de solicitudes,
 incluidos casos de error, están en [api.http](api.http).
