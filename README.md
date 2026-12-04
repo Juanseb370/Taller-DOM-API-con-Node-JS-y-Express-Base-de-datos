@@ -180,6 +180,22 @@ La API separa rutas, controladores y modelos. SQLite se conecta mediante
 `node:sqlite`; las consultas usan parámetros `?` y los datos de la base local no
 se suben al repositorio.
 
+El recorrido de una petición es:
+
+```text
+Cliente HTTP → ruta → controlador → modelo → SQLite
+```
+
+| Capa | Responsabilidad |
+| --- | --- |
+| `routes/` | Asocia cada método y URL con su controlador |
+| `controllers/` | Valida la petición, llama al modelo y elige la respuesta HTTP |
+| `models/` | Lee y modifica los registros sin depender de `req` ni `res` |
+| `db/` | Define el esquema, abre la base y carga datos iniciales |
+
+Así, las consultas y la persistencia quedan fuera de los controladores, y las
+validaciones HTTP no se mezclan con el SQL.
+
 ## Aprendizajes
 
 - Practiqué cómo los métodos HTTP (`GET`, `POST`, `PUT`, `DELETE`) representan
