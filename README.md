@@ -58,6 +58,32 @@ las restricciones `NOT NULL`; esos dos errores son esperados.
 Una tarea tiene la forma `{ "id": 1, "titulo": "Estudiar", "completada": false }`.
 El título debe ser texto no vacío; `completada`, si se envía, debe ser booleano.
 
+Ejemplo para crear una tarea:
+
+```http
+POST /tareas
+Content-Type: application/json
+
+{
+  "titulo": "Repasar Express"
+}
+```
+
+La respuesta es `201 Created` e incluye el id asignado por la base de datos
+(el valor puede variar):
+
+```json
+{
+  "id": 4,
+  "titulo": "Repasar Express",
+  "completada": false
+}
+```
+
+`PUT /tareas/:id` permite cambiar el título, el estado de completitud o ambos.
+Los campos omitidos conservan su valor actual. Si el título está vacío o
+`completada` no es booleano, responde `400`; si el id no existe, responde `404`.
+
 ### Contactos
 
 | Método | Ruta | Acción |
