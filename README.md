@@ -143,6 +143,24 @@ crear una tarea sin título:
 }
 ```
 
+## Pruebas de la API
+
+El archivo [api.http](api.http) reúne peticiones de ejemplo para probar tareas,
+contactos y rutas inexistentes. En VS Code, instala la extensión REST Client,
+abre el archivo y pulsa **Send Request** sobre cada bloque. Revisa tanto el
+código HTTP como el cuerpo de la respuesta; los bloques marcados con `400` o
+`404` son pruebas de error esperadas.
+
+También puedes ejecutar las pruebas automáticas desde la terminal:
+
+```bash
+npm test
+```
+
+Estas pruebas inician la API y verifican los CRUD, las validaciones y la
+estructura requerida. Deja libre el puerto `3000` (detén `npm run dev`) antes
+de ejecutarlas.
+
 ## Organización
 
 ```text
