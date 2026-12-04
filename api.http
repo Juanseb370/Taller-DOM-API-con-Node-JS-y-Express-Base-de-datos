@@ -76,6 +76,12 @@ DELETE {{baseUrl}}/tareas/999999
 ### Listar contactos
 GET {{baseUrl}}/contactos
 
+### Filtrar contactos por ciudad
+GET {{baseUrl}}/contactos?ciudad=Cali
+
+### Ciudad vacía → 400
+GET {{baseUrl}}/contactos?ciudad=
+
 ### Consultar contacto existente (con la base inicial)
 GET {{baseUrl}}/contactos/1
 

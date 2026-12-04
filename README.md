@@ -92,6 +92,7 @@ Los campos omitidos conservan su valor actual. Si el título está vacío o
 | Método | Ruta | Acción |
 | --- | --- | --- |
 | GET | `/contactos` | Listar todos los contactos |
+| GET | `/contactos?ciudad=Cali` | Filtrar por ciudad (opcional) |
 | GET | `/contactos/:id` | Consultar un contacto |
 | POST | `/contactos` | Crear un contacto |
 | PUT | `/contactos/:id` | Actualizar los campos enviados |
@@ -99,7 +100,8 @@ Los campos omitidos conservan su valor actual. Si el título está vacío o
 
 `nombre` y `telefono` son obligatorios. El teléfono debe contener entre 7 y 10
 dígitos; el email es opcional, pero debe contener `@` si se envía. `apellido` y
-`ciudad` son opcionales. El servidor asigna el id.
+`ciudad` son opcionales. El servidor asigna el id. El filtro por ciudad devuelve
+coincidencias exactas y rechaza el parámetro vacío.
 
 Ejemplo para crear un contacto:
 

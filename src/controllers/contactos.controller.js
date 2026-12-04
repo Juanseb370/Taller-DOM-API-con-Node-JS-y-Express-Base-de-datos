@@ -26,7 +26,16 @@ function validarContacto(body, crear) {
 }
 
 async function listar(req, res) {
-  res.json(await Contacto.obtenerTodos());
+  if (!Object.hasOwn(req.query, 'ciudad')) {
+    return res.json(await Contacto.obtenerTodos());
+  }
+
+  const ciudad = req.query.ciudad;
+  if (typeof ciudad !== 'string' || !ciudad.trim()) {
+    return res.status(400).json({ error: 'ciudad debe ser un texto no vacío' });
+  }
+
+  res.json(await Contacto.obtenerTodos(ciudad.trim()));
 }
 
 async function obtener(req, res) {

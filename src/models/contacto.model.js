@@ -12,8 +12,14 @@ function aContacto(fila) {
   };
 }
 
-async function obtenerTodos() {
-  return db.prepare('SELECT * FROM contactos ORDER BY id').all().map(aContacto);
+async function obtenerTodos(ciudad) {
+  if (ciudad === undefined) {
+    return db.prepare('SELECT * FROM contactos ORDER BY id').all().map(aContacto);
+  }
+
+  const filas = db.prepare('SELECT * FROM contactos WHERE ciudad = ? ORDER BY id')
+    .all(ciudad);
+  return filas.map(aContacto);
 }
 
 async function obtenerPorId(id) {
