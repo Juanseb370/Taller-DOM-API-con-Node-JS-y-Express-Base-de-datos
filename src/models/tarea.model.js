@@ -9,8 +9,14 @@ function aTarea(fila) {
   };
 }
 
-async function obtenerTodas() {
-  return db.prepare('SELECT * FROM tareas ORDER BY id').all().map(aTarea);
+async function obtenerTodas(completada) {
+  if (completada === undefined) {
+    return db.prepare('SELECT * FROM tareas ORDER BY id').all().map(aTarea);
+  }
+
+  const filas = db.prepare('SELECT * FROM tareas WHERE completada = ? ORDER BY id')
+    .all(completada ? 1 : 0);
+  return filas.map(aTarea);
 }
 
 async function obtenerPorId(id) {

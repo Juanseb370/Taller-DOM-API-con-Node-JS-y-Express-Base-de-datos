@@ -50,6 +50,7 @@ las restricciones `NOT NULL`; esos dos errores son esperados.
 | Método | Ruta | Acción |
 | --- | --- | --- |
 | GET | `/tareas` | Listar todas las tareas |
+| GET | `/tareas?completada=true\|false` | Filtrar por estado (opcional) |
 | GET | `/tareas/:id` | Consultar una tarea |
 | POST | `/tareas` | Crear con `titulo` obligatorio |
 | PUT | `/tareas/:id` | Actualizar `titulo` y/o `completada` |
@@ -57,6 +58,8 @@ las restricciones `NOT NULL`; esos dos errores son esperados.
 
 Una tarea tiene la forma `{ "id": 1, "titulo": "Estudiar", "completada": false }`.
 El título debe ser texto no vacío; `completada`, si se envía, debe ser booleano.
+El filtro de listado acepta únicamente `true` o `false`; sin el parámetro, se
+devuelve la lista completa.
 
 Ejemplo para crear una tarea:
 

@@ -2,7 +2,16 @@ const Tarea = require('../models/tarea.model');
 const { idValido, objetoValido } = require('../utils/request-validation');
 
 async function listar(req, res) {
-  res.json(await Tarea.obtenerTodas());
+  if (!Object.hasOwn(req.query, 'completada')) {
+    return res.json(await Tarea.obtenerTodas());
+  }
+
+  const valor = req.query.completada;
+  if (valor !== 'true' && valor !== 'false') {
+    return res.status(400).json({ error: 'completada debe ser true o false' });
+  }
+
+  res.json(await Tarea.obtenerTodas(valor === 'true'));
 }
 
 async function obtener(req, res) {

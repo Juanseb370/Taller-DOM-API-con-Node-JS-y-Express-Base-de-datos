@@ -3,6 +3,15 @@
 ### Estado inicial y listado de tareas
 GET {{baseUrl}}/tareas
 
+### Filtrar tareas completadas
+GET {{baseUrl}}/tareas?completada=true
+
+### Filtrar tareas pendientes
+GET {{baseUrl}}/tareas?completada=false
+
+### Valor de filtro inválido → 400
+GET {{baseUrl}}/tareas?completada=si
+
 ### Consultar tarea existente (con la base inicial)
 GET {{baseUrl}}/tareas/1
 
