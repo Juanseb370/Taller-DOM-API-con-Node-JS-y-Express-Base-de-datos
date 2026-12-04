@@ -1,35 +1,47 @@
 # API REST de tareas y contactos
 
-API de práctica creada con Node.js, Express y SQLite para administrar tareas y
-contactos. Incluye validación de datos, respuestas JSON y persistencia local en
-`data/app.db`: los registros permanecen después de reiniciar el servidor.
+Proyecto académico de una API REST construida con Node.js y Express. Permite
+crear, consultar, actualizar y eliminar tareas y contactos. Los datos se
+guardan localmente con SQLite, por lo que sobreviven al reinicio del servidor.
 
-## Requisitos y ejecución
+## Requisitos
 
-- Node.js 22.13 o superior (el proyecto usa el módulo integrado `node:sqlite`).
-- npm.
+- Node.js 22.13 o superior; el proyecto usa el módulo integrado `node:sqlite`.
+- npm, incluido con Node.js.
+
+## Instalación y ejecución
+
+Desde la carpeta del proyecto, instala las dependencias:
 
 ```bash
 npm install
+```
+
+Inicia la API:
+
+```bash
 npm start
 ```
 
-El servidor escucha en <http://localhost:3000>. Para desarrollo con reinicio
-automático usa `npm run dev`. Detén ese servidor antes de ejecutar las pruebas:
+El servidor queda escuchando en <http://localhost:3000>. Abre
+<http://localhost:3000/tareas> para comprobar que responde y muestra las tareas.
+La primera ejecución crea `data/app.db` y carga datos iniciales de ejemplo.
+
+Para desarrollo, `npm run dev` reinicia automáticamente el servidor cuando
+guardas cambios. Detén ese proceso con `Ctrl + C` antes de correr las pruebas:
 
 ```bash
 npm test
 ```
 
-Para ejecutar los ejercicios de SQL sobre una base de datos temporal en memoria:
+Los ejercicios SQL se pueden ejecutar aparte en una base temporal en memoria:
 
 ```bash
 npm run sql
 ```
 
-El ejercicio contiene dos `INSERT` que fallan intencionalmente para mostrar las
-restricciones `NOT NULL` de las tablas; el resto de consultas debe ejecutarse
-correctamente.
+La práctica SQL contiene dos `INSERT` que fallan intencionalmente para mostrar
+las restricciones `NOT NULL`; esos dos errores son esperados.
 
 ## Endpoints
 
