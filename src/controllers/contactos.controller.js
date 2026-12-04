@@ -1,15 +1,7 @@
 const Contacto = require('../models/contacto.model');
+const { idValido, objetoValido } = require('../utils/request-validation');
 
 const CAMPOS_TEXTO = ['apellido', 'email', 'ciudad'];
-
-function idValido(valor) {
-  const id = Number(valor);
-  return Number.isSafeInteger(id) && id > 0 ? id : null;
-}
-
-function objetoValido(body) {
-  return body !== null && typeof body === 'object' && !Array.isArray(body);
-}
 
 function validarContacto(body, crear) {
   if (crear || Object.hasOwn(body, 'nombre')) {

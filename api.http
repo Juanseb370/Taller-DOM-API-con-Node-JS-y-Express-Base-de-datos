@@ -9,6 +9,9 @@ GET {{baseUrl}}/tareas/1
 ### Tarea inexistente → 404
 GET {{baseUrl}}/tareas/999999
 
+### Id de tarea con formato inválido → 404
+GET {{baseUrl}}/tareas/1abc
+
 ### Crear tarea → 201
 POST {{baseUrl}}/tareas
 Content-Type: application/json
@@ -69,6 +72,9 @@ GET {{baseUrl}}/contactos/1
 
 ### Contacto inexistente → 404
 GET {{baseUrl}}/contactos/999999
+
+### Id de contacto con formato inválido → 404
+GET {{baseUrl}}/contactos/1abc
 
 ### Crear contacto → 201
 POST {{baseUrl}}/contactos

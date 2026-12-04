@@ -21,13 +21,22 @@ app.use((req, res) => {
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
 
-  const status = Number(error.status) >= 400 && Number(error.status) < 500
-    ? Number(error.status)
+  const errorStatus = Number(error.status);
+  const status = Number.isInteger(errorStatus) && errorStatus >= 400 && errorStatus < 500
+    ? errorStatus
     : 500;
 
   if (status === 500) console.error(error);
+  const mensaje = status === 400
+    ? 'La solicitud contiene JSON inválido'
+    : status === 413
+      ? 'El cuerpo de la solicitud es demasiado grande'
+      : status < 500
+        ? 'Solicitud inválida'
+        : 'Error interno del servidor';
+
   res.status(status).json({
-    error: status === 400 ? 'La solicitud contiene JSON inválido' : 'Error interno del servidor'
+    error: mensaje
   });
 });
 

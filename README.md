@@ -169,7 +169,8 @@ src/
 ├── routes/         # Métodos HTTP y rutas
 ├── controllers/    # Validación y respuestas HTTP
 ├── models/         # Acceso a datos con consultas parametrizadas
-└── db/             # Esquema e inicialización de SQLite
+├── db/             # Esquema e inicialización de SQLite
+└── utils/          # Validaciones reutilizadas en las peticiones
 docs/
 ├── modelo-datos.md
 ├── respuestas.md

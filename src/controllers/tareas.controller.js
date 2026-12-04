@@ -1,13 +1,5 @@
 const Tarea = require('../models/tarea.model');
-
-function idValido(valor) {
-  const id = Number(valor);
-  return Number.isSafeInteger(id) && id > 0 ? id : null;
-}
-
-function objetoValido(body) {
-  return body !== null && typeof body === 'object' && !Array.isArray(body);
-}
+const { idValido, objetoValido } = require('../utils/request-validation');
 
 async function listar(req, res) {
   res.json(await Tarea.obtenerTodas());
